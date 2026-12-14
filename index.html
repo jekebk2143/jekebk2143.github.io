@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Route 31 Interactive: independent games and the Route 31 Launcher</title>
-<meta name="description" content="Route 31 Interactive is a small independent game studio. Download the free Route 31 Launcher for Windows to install and play Last Orders, a co-op horror game for 1 to 4 players.">
+<meta name="description" content="Route 31 Interactive is a small independent game studio. Download the free Route 31 Launcher for Windows to play Last Orders, a co-op horror game for 1 to 4 players. Coming soon: Last Orders: Vacancy.">
 <meta name="theme-color" content="#080a0f">
 <link rel="canonical" href="https://route31interactive.online/">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Route 31 Interactive">
 <meta property="og:title" content="Route 31 Interactive">
-<meta property="og:description" content="Independent games from the side of the road. Get the free Route 31 Launcher for Windows and play Last Orders, a co-op horror game for 1 to 4 players.">
+<meta property="og:description" content="Independent games from the side of the road. Get the free Route 31 Launcher for Windows and play Last Orders, a co-op horror game for 1 to 4 players. Coming soon: Last Orders: Vacancy.">
 <meta property="og:url" content="https://route31interactive.online/">
 <meta property="og:image" content="https://route31interactive.online/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/barlow-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="styles.css?v=f617e0cb">
+<link rel="stylesheet" href="styles.css?v=4a8d37e8">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,7 +37,7 @@
   "publisher": { "@type": "Organization", "name": "Route 31 Interactive", "url": "https://route31interactive.online/" }
 }
 </script>
-<script src="site.js?v=f617e0cb" defer></script>
+<script src="site.js?v=4a8d37e8" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -46,6 +46,10 @@
   <symbol id="i-windows" viewBox="0 0 16 16"><path d="M0 0h7.6v7.6H0zM8.4 0H16v7.6H8.4zM0 8.4h7.6V16H0zM8.4 8.4H16V16H8.4z"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M11 3h2v11.17l4.59-4.58L19 11l-7 7-7-7 1.41-1.41L11 14.17zM4 19h16v2H4z"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M13.17 5.76 14.59 4.35 22.24 12l-7.65 7.65-1.42-1.41L18.41 13H2v-2h16.41z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M11 4h2v2.06A8 8 0 0 1 20 14v1H4v-1a8 8 0 0 1 7-7.94zM2 17h20v2H2zM12 8a6 6 0 0 0-5.92 5h11.84A6 6 0 0 0 12 8"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 2h14v19h2v2H3v-2h2zm2 2v17h10V4zm7 7h2v2h-2z"/></symbol>
+  <symbol id="i-walkie" viewBox="0 0 24 24"><path d="M9 1h2v5h4a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm0 7v13h6V8zm1 2h4v2h-4zm0 4h4v1.5h-4zm0 3h4v1.5h-4z"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5h-2V6.41l-4.3 4.3-1.41-1.42L17.59 5H16zM3 5.41 4.41 4 20 19.59V18h2v5h-5v-2h1.59zM9.3 13.29l1.41 1.42L4.41 21 3 19.59z"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.41l-8.29 8.3-1.42-1.42L17.59 5H14zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2"/></symbol>
 </svg>
 
@@ -54,6 +58,7 @@
     <a class="brand" href="#main" aria-label="Route 31 Interactive, top of the page"><img src="img/shield.png" alt="" width="30" height="30"><span>Route 31 Interactive</span></a>
     <nav class="nav" aria-label="Sections">
       <a href="#games">Games</a>
+      <a href="#vacancy">Vacancy</a>
       <a href="#launcher">Launcher</a>
       <a href="#studio">Studio</a>
     </nav>
@@ -69,13 +74,16 @@
     <img class="pines pines-far" src="img/pines-far.svg" alt="">
     <div class="haze"></div>
     <div class="ground"></div>
+    <div class="twinkles"></div>
+    <div class="mist"></div>
     <div class="road-view"><div class="road"><div class="lane"></div></div></div>
     <img class="pines pines-near" src="img/pines-near.svg" alt="">
     <div class="fade"></div>
   </div>
   <div class="hero-inner">
+    <a class="announce" href="#vacancy"><span class="rec" aria-hidden="true"></span>Coming soon: <strong>Last Orders: Vacancy</strong><svg class="icon"><use href="#i-right"/></svg></a>
     <h1 id="hero-title"><img src="img/logo.webp" alt="Route 31 Interactive" width="784" height="369" fetchpriority="high"></h1>
-    <p class="lede">A small independent game studio. Our first game, <strong>Last Orders</strong>, is a co-op horror game about the night shift at a diner on old Route 31.</p>
+    <p class="lede">A small independent game studio making co-op horror. <strong>Last Orders</strong>, a night shift at a diner on old Route 31, is out now. The next one, <strong>Last Orders: Vacancy</strong>, is on the way.</p>
     <div class="actions">
       <a class="btn btn-primary" href="#launcher"><svg class="icon"><use href="#i-down"/></svg>Get the launcher</a>
       <a class="btn btn-ghost" href="#last-orders">Meet Last Orders<svg class="icon"><use href="#i-right"/></svg></a>
@@ -87,7 +95,7 @@
 <section class="launcher" id="launcher" aria-labelledby="launcher-title">
   <div class="wrap">
     <div class="launcher-top">
-      <div>
+      <div data-reveal>
         <span class="eyebrow">The Route 31 Launcher</span>
         <h2 class="section-title" id="launcher-title">Download once. Play everything we make.</h2>
         <p class="section-lede">The launcher installs our games, keeps them up to date and starts them. It updates itself too, so this is the only download you need.</p>
@@ -99,7 +107,7 @@
           <p class="download-meta">Free<span class="dot" aria-hidden="true">·</span>Windows 10 and 11, 64-bit<span class="dot" aria-hidden="true">·</span><a href="https://jr6565.itch.io/route-31-interactive-launcher">Also on itch.io</a></p>
         </div>
       </div>
-      <figure class="shot">
+      <figure class="shot" data-reveal>
         <picture>
           <source type="image/webp" srcset="img/launcher-800.webp 800w, img/launcher-1400.webp 1400w" sizes="(min-width: 960px) 640px, 92vw">
           <img src="img/launcher-1400.jpg" width="1400" height="875" alt="The Route 31 Launcher showing Last Orders: the game's neon title over the diner at night, its description, and an Install button." loading="lazy" decoding="async">
@@ -108,7 +116,7 @@
       </figure>
     </div>
 
-    <ol class="steps" aria-label="Getting started">
+    <ol class="steps" aria-label="Getting started" data-reveal>
       <li>
         <h3>Unzip it</h3>
         <p>Right-click the zip and choose <span class="ui">Extract All</span>. Put the folder somewhere with room, like <code>C:\Games\Route 31</code>: games install into a <span class="ui">Games</span> folder beside the launcher. You can move it later in Settings.</p>
@@ -123,7 +131,7 @@
       </li>
     </ol>
 
-    <div class="warning" id="windows-protected">
+    <div class="warning" id="windows-protected" data-reveal>
       <div>
         <h3>“Windows protected your PC”?</h3>
         <p>Windows shows this for new apps that aren't signed with a paid certificate, and ours isn't yet. To open the launcher anyway:</p>
@@ -162,7 +170,30 @@
 <section id="games" aria-labelledby="games-title">
   <div class="wrap games-head">
     <span class="eyebrow">Our games</span>
-    <h2 class="section-title" id="games-title">Out now in the launcher</h2>
+    <h2 class="section-title" id="games-title">Two stops on the same road</h2>
+    <div class="tiles" data-reveal>
+      <a class="tile tile-lo" href="#last-orders">
+        <picture class="tile-bg">
+          <source type="image/webp" srcset="img/last-orders-960.webp">
+          <img src="img/last-orders-1600.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async">
+        </picture>
+        <span class="tile-status out">Out now</span>
+        <span class="tile-text">
+          <span class="tile-name tile-script">Last Orders</span>
+          <span class="tile-meta">Co-op horror<span class="dot" aria-hidden="true">·</span>1 to 4 players</span>
+        </span>
+      </a>
+      <a class="tile tile-vac" href="#vacancy">
+        <span class="tile-snow" aria-hidden="true"></span>
+        <span class="tile-sign" aria-hidden="true"><span class="no">No</span> Vacancy</span>
+        <span class="tile-status soon"><span class="rec" aria-hidden="true"></span>Coming soon</span>
+        <span class="tile-text">
+          <span class="tile-series">Last Orders</span>
+          <span class="tile-name">Vacancy</span>
+          <span class="tile-meta">Co-op horror<span class="dot" aria-hidden="true">·</span>1 to 4 players</span>
+        </span>
+      </a>
+    </div>
   </div>
 
   <article class="lo" id="last-orders" aria-labelledby="lo-title">
@@ -189,7 +220,7 @@
     </div>
 
     <div class="wrap lo-body">
-      <div class="lo-grid">
+      <div class="lo-grid" data-reveal>
         <div class="lo-about">
           <h4>About</h4>
             <p>The Hollow Pines Diner never closes. Out on old Route 31, a highway the interstate forgot, you and a friend answer an ad for a night crew: room, board, cash, no questions.</p>
@@ -214,7 +245,7 @@
         </div>
       </div>
 
-      <div class="lo-cards">
+      <div class="lo-cards" data-reveal>
         <div class="card">
             <h4>Host a shift</h4>
             <ol>
@@ -235,7 +266,7 @@
         </div>
       </div>
 
-      <div class="lo-more">
+      <div class="lo-more" data-reveal>
         <div class="card">
           <h4>Controls</h4>
           <dl class="keys">
@@ -277,15 +308,89 @@
       </div>
     </div>
   </article>
+
+  <article class="vac" id="vacancy" aria-labelledby="vac-title">
+    <canvas class="snow" aria-hidden="true"></canvas>
+    <div class="wrap vac-top">
+      <div class="vac-copy" data-reveal>
+        <p class="vac-eyebrow"><span class="rec" aria-hidden="true"></span><span>Coming soon</span><span class="dot" aria-hidden="true">·</span><span>A new Last Orders game</span></p>
+        <h3 class="vac-title" id="vac-title"><span class="vac-series">Last Orders</span><span class="sr-only">: </span><span class="vac-name">Vacancy</span></h3>
+        <p class="vac-tagline">Five nights snowed in at a 1962 motel on old Route 31. The storm brings guests up the pass. Not all of them are guests.</p>
+        <ul class="facts vac-facts" aria-label="At a glance">
+          <li>Co-op horror</li>
+          <li>1 to 4 players, online</li>
+          <li>A game of its own</li>
+          <li>Windows</li>
+        </ul>
+        <a class="btn btn-vac" href="#launcher"><svg class="icon"><use href="#i-down"/></svg>Get the launcher now</a>
+        <p class="vac-note">When Vacancy is out, it shows up in the launcher's library as its own game. You don't need to have played Last Orders.</p>
+      </div>
+      <div class="sign" aria-hidden="true">
+        <svg class="sign-star" viewBox="0 0 100 100"><path d="M50 2 59 41 98 50 59 59 50 98 41 59 2 50 41 41Z"/></svg>
+        <div class="sign-board">
+          <svg class="bulbs"><rect/></svg>
+          <span class="sign-script">Northstar</span>
+          <span class="sign-caps">Motor Court</span>
+          <span class="sign-small">Heated rooms<span class="dot">·</span>TV<span class="dot">·</span>Phones</span>
+        </div>
+        <div class="sign-vac"><span class="no" data-no>No</span><span class="vacancy">Vacancy</span></div>
+        <div class="sign-posts"></div>
+      </div>
+    </div>
+
+    <div class="wrap vac-body" data-reveal>
+      <div class="vac-story">
+        <h4>The Northstar Motor Court</h4>
+        <p>Mile 88 of old Route 31, where the highway climbs out of the pines and over Kettle Pass. Eleven rooms in an L around a snowy lot, a neon sign that still buzzes, a switchboard in the office, and a key board with twelve hooks.</p>
+        <p>You and up to three friends answer an ad for winter night managers. The owner shows you the desk on your first night and drives down to town before the pass closes. It closes that night.</p>
+        <p>For five nights the blizzard builds, and the only people who come up the road are the ones the storm brings: a trucker whose rig jackknifed, a family whose car slid into the ditch, a nurse on her way home. Give them a room, or send them back into the snow. Some of them aren't who they say they are. Some of them have stayed here before.</p>
+        <p class="vac-last">And every night, the switchboard lights up for Room 12. There is no Room 12.</p>
+      </div>
+      <aside class="clipping" aria-label="The ad in the Route 31 Ledger">
+        <p class="clip-paper">The Route 31 Ledger<span>Classified</span></p>
+        <p class="clip-head">Help wanted</p>
+        <p class="clip-title">Winter night managers</p>
+        <p class="clip-body">Northstar Motor Court, mile 88, Route 31. Room 1 free. Cash weekly.</p>
+        <p class="clip-quiet">Must not mind the quiet.</p>
+      </aside>
+    </div>
+
+    <div class="wrap" data-reveal>
+      <figure class="keyboard">
+        <div class="key-board" aria-hidden="true">
+          <span class="hook"><span class="fob" style="--r:-4deg">1</span></span>
+          <span class="hook"><span class="fob" style="--r:3deg">2</span></span>
+          <span class="hook"><span class="fob" style="--r:-2deg">3</span></span>
+          <span class="hook"><span class="fob" style="--r:5deg">4</span></span>
+          <span class="hook"><span class="fob" style="--r:-3deg">5</span></span>
+          <span class="hook"><span class="fob" style="--r:2deg">6</span></span>
+          <span class="hook"><span class="fob" style="--r:-5deg">7</span></span>
+          <span class="hook"><span class="fob" style="--r:4deg">8</span></span>
+          <span class="hook"><span class="fob" style="--r:-1deg">9</span></span>
+          <span class="hook"><span class="fob" style="--r:3deg">10</span></span>
+          <span class="hook"><span class="fob" style="--r:-4deg">11</span></span>
+          <span class="hook empty"></span>
+        </div>
+        <figcaption>Eleven rooms. Twelve hooks on the key board.</figcaption>
+      </figure>
+
+      <ul class="vac-points">
+        <li><svg class="icon"><use href="#i-bell"/></svg><h4>Run the desk</h4><p>Check guests in, turn the rooms over, keep the boiler going and answer the switchboard, all night long.</p></li>
+        <li><svg class="icon"><use href="#i-door"/></svg><h4>Read the guests</h4><p>A room for everyone the storm brings, or the door for anyone who doesn't add up. Get it wrong either way and someone doesn't see morning.</p></li>
+        <li><svg class="icon"><use href="#i-walkie"/></svg><h4>Stick together</h4><p>Two wings, a lot, a laundry and a walkie each. Not every voice on the walkie belongs to your friends.</p></li>
+        <li><svg class="icon"><use href="#i-shuffle"/></svg><h4>Never the same night</h4><p>Who checks in, who isn't what they seem, and what's waiting in each room change every time you play.</p></li>
+      </ul>
+    </div>
+  </article>
 </section>
 
 <section class="studio" id="studio" aria-labelledby="studio-title">
-  <div class="wrap studio-grid">
+  <div class="wrap studio-grid" data-reveal>
     <div>
       <span class="eyebrow">The studio</span>
       <h2 class="section-title" id="studio-title">Made late at night, off the interstate.</h2>
       <p>Route 31 Interactive is a small independent game studio. We make our games in Unreal Engine and put them out through our own launcher, so everyone plays the same version and every update is one click away.</p>
-      <p>Last Orders is our first game. There's more on the road.</p>
+      <p>Last Orders is our first game. Last Orders: Vacancy is next, further up the same road.</p>
       <div class="links">
         <a class="btn btn-ghost" href="https://jr6565.itch.io/route-31-interactive-launcher">Route 31 on itch.io<svg class="icon"><use href="#i-out"/></svg></a>
         <a class="btn btn-ghost" href="https://github.com/jekebk2143/route31-games/releases">Releases on GitHub<svg class="icon"><use href="#i-out"/></svg></a>
