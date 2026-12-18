@@ -22,7 +22,11 @@
   // ---------------------------------------------------------------- header, nav, copy buttons
   const top = $('.top');
   if (top) {
-    const set = () => top.classList.toggle('scrolled', window.scrollY > 24);
+    const set = () => {
+      top.classList.toggle('scrolled', window.scrollY > 24);
+      const max = document.documentElement.scrollHeight - innerHeight;
+      top.style.setProperty('--read', max > 0 ? (window.scrollY / max).toFixed(4) : '0');
+    };
     set();
     addEventListener('scroll', set, { passive: true });
   }
@@ -82,6 +86,64 @@
     }
   }
 
+  // ---------------------------------------------------------------- driving the hero
+  // The pines and the sign lag behind the scroll. A hard scroll makes the lane markings rush,
+  // then they settle back to a cruise. The flashlight (--lx/--ly) only follows a fine pointer.
+  const hero = $('.hero');
+  if (hero) {
+    const stars = $('.stars', hero), far = $('.pines-far', hero), near = $('.pines-near', hero);
+    const inner = $('.hero-inner', hero), lane = $('.lane', hero);
+    let limit = hero.offsetHeight, ticking = false, lastY = scrollY, rushing = false, fastUntil = 0;
+    const paint = () => {
+      ticking = false;
+      const y = scrollY;
+      if (y < 2) {
+        if (stars) stars.style.transform = '';
+        if (far) far.style.transform = '';
+        if (near) near.style.transform = '';
+        if (inner) { inner.style.transform = ''; inner.style.opacity = ''; }
+      } else if (y < limit + 48) {
+        if (stars) stars.style.transform = `translate3d(0,${(y * 0.16).toFixed(1)}px,0)`;
+        if (far) far.style.transform = `translate3d(0,${(y * 0.07).toFixed(1)}px,0)`;
+        if (near) near.style.transform = `translate3d(0,${(y * 0.025).toFixed(1)}px,0)`;
+        if (inner) {
+          inner.style.transform = `translate3d(0,${(y * 0.14).toFixed(1)}px,0)`;
+          const along = y / limit;
+          const fade = along < 0.4 ? 0 : (along - 0.4) / 0.6;
+          inner.style.opacity = String(Math.max(0.3, 1 - fade * 0.7));
+        }
+      }
+      const nowRush = performance.now() < fastUntil;
+      if (lane && nowRush !== rushing) {
+        rushing = nowRush;
+        lane.style.animationDuration = rushing ? '0.4s' : '';
+      }
+      if (nowRush && !ticking) { ticking = true; requestAnimationFrame(paint); }
+    };
+    addEventListener('scroll', () => {
+      if (Math.abs(scrollY - lastY) > 14) fastUntil = performance.now() + 320;
+      lastY = scrollY;
+      if (!ticking) { ticking = true; requestAnimationFrame(paint); }
+    }, { passive: true });
+    addEventListener('resize', () => { limit = hero.offsetHeight; }, { passive: true });
+    if (fine) {
+      const mark = $('h1', hero);
+      hero.addEventListener('pointermove', e => {
+        const b = hero.getBoundingClientRect();
+        const px = (e.clientX - b.left) / b.width - 0.5, py = (e.clientY - b.top) / b.height - 0.5;
+        hero.style.setProperty('--lx', ((px + 0.5) * 100).toFixed(1) + '%');
+        hero.style.setProperty('--ly', ((py + 0.5) * 100).toFixed(1) + '%');
+        hero.classList.add('lit', 'tilting');
+        hero.classList.toggle('cruise', py > 0.08);
+        if (mark) mark.style.transform = `perspective(900px) rotateY(${(px * 8).toFixed(2)}deg) rotateX(${(-py * 5).toFixed(2)}deg)`;
+      });
+      hero.addEventListener('pointerleave', () => {
+        hero.classList.remove('lit', 'tilting', 'cruise');
+        if (mark) mark.style.transform = '';
+      });
+    }
+  }
+
   // ---------------------------------------------------------------- neon that misbehaves
   // At most two flickers a second (safe for people sensitive to flashing light).
   const loTitle = $('#lo-title');
@@ -95,7 +157,7 @@
   }
 
   // The NO in NO VACANCY: dark glass most of the time, then it sputters on, holds, and dies.
-  for (const no of $$('.sign-vac .no, .tile-sign .no')) {
+  for (const no of $$('.sign-vac .no, .tile-sign .no, .switch .r12')) {
     let timer = 0;
     const steps = () => {
       const seq = [[true, 130], [false, 260], [true, 90], [false, 420], [true, rand(1400, 3200)], [false, 0]];
@@ -124,13 +186,25 @@
     shot.addEventListener('pointerleave', () => { shot.classList.remove('tilting'); pic.style.transform = ''; });
   }
 
+  // The Northstar sign turns toward the pointer, the same way the launcher shot does.
+  const sign = $('.sign');
+  if (sign && fine) {
+    sign.addEventListener('pointermove', e => {
+      const b = sign.getBoundingClientRect();
+      const px = (e.clientX - b.left) / b.width - 0.5, py = (e.clientY - b.top) / b.height - 0.5;
+      sign.classList.add('tilting');
+      sign.style.transform = `rotateY(${(px * 12).toFixed(2)}deg) rotateX(${(-py * 8).toFixed(2)}deg)`;
+    });
+    sign.addEventListener('pointerleave', () => { sign.classList.remove('tilting'); sign.style.transform = ''; });
+  }
+
   // ---------------------------------------------------------------- snow at the Northstar
   // Three depths of flakes on a wind that gusts. Every so often the wind stops dead and the snow
   // hangs in the air for a couple of seconds, which in Vacancy means something is about to happen.
   const vac = $('.vac'), canvas = vac && $('.snow', vac);
   if (canvas && canvas.getContext) {
     const ctx = canvas.getContext('2d');
-    let w = 0, h = 0, dpr = 1, flakes = [], raf = 0, last = 0, clock = 0;
+    let w = 0, h = 0, dpr = 1, flakes = [], raf = 0, last = 0, clock = 0, hushed = false;
     let calmAt = rand(14, 24), calm = 0;                 // seconds; calm: 0 = wind, 1 = dead still
     const size = () => {
       dpr = Math.min(devicePixelRatio || 1, 2);
@@ -151,6 +225,8 @@
         calm = t < 0.9 ? t / 0.9 : t < 3.1 ? 1 : t < 4.2 ? 1 - (t - 3.1) / 1.1 : 0;
         if (t >= 4.2) { calm = 0; calmAt = clock + rand(16, 30); }
       }
+      const hush = calm > 0.72;
+      if (hush !== hushed) { hushed = hush; vac.classList.toggle('hush', hush); }
       const live = 1 - calm * 0.94;
       const wind = (28 + 22 * Math.sin(clock * 0.37) + 14 * Math.sin(clock * 1.3 + 1)) * live;
       ctx.clearRect(0, 0, w, h);

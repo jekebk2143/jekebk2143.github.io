@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/barlow-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/barlow-600.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="styles.css?v=4a8d37e8">
+<link rel="stylesheet" href="styles.css?v=6d82a172">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,7 +37,7 @@
   "publisher": { "@type": "Organization", "name": "Route 31 Interactive", "url": "https://route31interactive.online/" }
 }
 </script>
-<script src="site.js?v=4a8d37e8" defer></script>
+<script src="site.js?v=6d82a172" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -51,6 +51,7 @@
   <symbol id="i-walkie" viewBox="0 0 24 24"><path d="M9 1h2v5h4a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm0 7v13h6V8zm1 2h4v2h-4zm0 4h4v1.5h-4zm0 3h4v1.5h-4z"/></symbol>
   <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5h-2V6.41l-4.3 4.3-1.41-1.42L17.59 5H16zM3 5.41 4.41 4 20 19.59V18h2v5h-5v-2h1.59zM9.3 13.29l1.41 1.42L4.41 21 3 19.59z"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.41l-8.29 8.3-1.42-1.42L17.59 5H14zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z"/></symbol>
 </svg>
 
 <header class="top" id="top">
@@ -60,8 +61,10 @@
       <a href="#games">Games</a>
       <a href="#vacancy">Vacancy</a>
       <a href="#launcher">Launcher</a>
+      <a href="#news">What's new</a>
       <a href="#studio">Studio</a>
     </nav>
+    <a class="btn btn-discord btn-small" href="https://discord.gg/ZaDgkc5cV" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-discord"/></svg>Discord</a>
     <a class="btn btn-primary btn-small" href="#launcher"><svg class="icon"><use href="#i-down"/></svg>Download</a>
   </div>
 </header>
@@ -76,6 +79,8 @@
     <div class="ground"></div>
     <div class="twinkles"></div>
     <div class="mist"></div>
+    <div class="spot"></div>
+    <span class="beacon"></span>
     <div class="road-view"><div class="road"><div class="lane"></div></div></div>
     <img class="pines pines-near" src="img/pines-near.svg" alt="">
     <div class="fade"></div>
@@ -100,10 +105,16 @@
         <h2 class="section-title" id="launcher-title">Download once. Play everything we make.</h2>
         <p class="section-lede">The launcher installs our games, keeps them up to date and starts them. It updates itself too, so this is the only download you need.</p>
         <div class="download">
-          <a class="btn btn-primary btn-download" href="https://github.com/jekebk2143/route31-games/releases/download/launcher-manifest/Route31Launcher-windows.zip" data-download>
-            <svg class="icon"><use href="#i-windows"/></svg>
-            <span>Download for Windows<small>Route 31 Launcher 0.3.3<span class="dot" aria-hidden="true">·</span>8.0 MB zip</small></span>
-          </a>
+          <div class="download-row">
+            <a class="btn btn-primary btn-download" href="https://github.com/jekebk2143/route31-games/releases/download/launcher-manifest/Route31Launcher-windows.zip" data-download>
+              <svg class="icon"><use href="#i-windows"/></svg>
+              <span>Download for Windows<small>Route 31 Launcher 0.3.3<span class="dot" aria-hidden="true">·</span>8.0 MB zip</small></span>
+            </a>
+            <a class="btn btn-discord btn-download" href="https://discord.gg/ZaDgkc5cV" target="_blank" rel="noopener noreferrer">
+              <svg class="icon"><use href="#i-discord"/></svg>
+              <span>Join the Discord<small>Find a crew, report bugs, Vacancy news</small></span>
+            </a>
+          </div>
           <p class="download-meta">Free<span class="dot" aria-hidden="true">·</span>Windows 10 and 11, 64-bit<span class="dot" aria-hidden="true">·</span><a href="https://jr6565.itch.io/route-31-interactive-launcher">Also on itch.io</a></p>
         </div>
       </div>
@@ -181,6 +192,7 @@
         <span class="tile-text">
           <span class="tile-name tile-script">Last Orders</span>
           <span class="tile-meta">Co-op horror<span class="dot" aria-hidden="true">·</span>2 to 4 players</span>
+          <span class="tile-warn">Contains: realistic gore, strong language, flashing lights</span>
         </span>
       </a>
       <a class="tile tile-vac" href="#vacancy">
@@ -191,6 +203,7 @@
           <span class="tile-series">Last Orders</span>
           <span class="tile-name">Vacancy</span>
           <span class="tile-meta">Co-op horror<span class="dot" aria-hidden="true">·</span>2 to 4 players</span>
+          <span class="tile-warn">Contains: realistic gore, strong language, flashing lights</span>
         </span>
       </a>
     </div>
@@ -216,6 +229,7 @@
           <li>Released December 11, 2026</li>
           <li>Windows 10 and 11</li>
         </ul>
+        <p class="content-note">Contains: realistic gore, strong language, flashing lights</p>
         <a class="btn btn-lo" href="#launcher"><svg class="icon"><use href="#i-down"/></svg>Get it in the launcher</a>
       </div>
     </div>
@@ -323,6 +337,7 @@
           <li>A game of its own</li>
           <li>Windows</li>
         </ul>
+        <p class="content-note">Contains: realistic gore, strong language, flashing lights</p>
         <a class="btn btn-vac" href="#launcher"><svg class="icon"><use href="#i-down"/></svg>Get the launcher now</a>
         <p class="vac-note">When Vacancy is out, it shows up in the launcher's library as its own game. You don't need to have played Last Orders.</p>
       </div>
@@ -346,6 +361,7 @@
         <p>You and up to three friends answer an ad for winter night managers. The owner shows you the desk on your first night and drives down to town before the pass closes. It closes that night.</p>
         <p>For five nights the blizzard builds, and the only people who come up the road are the ones the storm brings: a trucker whose rig jackknifed, a family whose car slid into the ditch, a nurse on her way home. Give them a room, or send them back into the snow. Some of them aren't who they say they are. Some of them have stayed here before.</p>
         <p class="vac-last">And every night, the switchboard lights up for Room 12. There is no Room 12.</p>
+        <div class="switch" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span class="r12">12</span></div>
       </div>
       <aside class="clipping" aria-label="The ad in the Route 31 Ledger">
         <p class="clip-paper">The Route 31 Ledger<span>Classified</span></p>
@@ -385,14 +401,61 @@
   </article>
 </section>
 
+<section class="news" id="news" aria-labelledby="news-title">
+  <div class="wrap" data-reveal>
+    <span class="eyebrow">What's new</span>
+    <h2 class="section-title" id="news-title">The latest from the studio</h2>
+    <p class="section-lede">New builds of Last Orders and the Route 31 Launcher, newest first.</p>
+    <ul class="news-list">
+          <li class="news-item">
+            <div class="news-meta"><span class="news-kind">Launcher</span><time datetime="2026-12-14">December 14, 2026</time></div>
+            <div>
+              <h3><a href="https://github.com/jekebk2143/route31-games/releases/tag/launcher-0.3.3">Route 31 Launcher 0.3.3<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></h3>
+              <p>Route 31 Interactive Launcher 0.3.3. Launchers update to it automatically.</p>
+            </div>
+          </li>
+          <li class="news-item">
+            <div class="news-meta"><span class="news-kind">Launcher</span><time datetime="2026-12-14">December 14, 2026</time></div>
+            <div>
+              <h3><a href="https://github.com/jekebk2143/route31-games/releases/tag/launcher-0.3.2">Route 31 Launcher 0.3.2<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></h3>
+              <p>Route 31 Interactive Launcher 0.3.2. Launchers update to it automatically.</p>
+            </div>
+          </li>
+          <li class="news-item">
+            <div class="news-meta"><span class="news-kind">Last Orders</span><time datetime="2026-12-14">December 14, 2026</time></div>
+            <div>
+              <h3><a href="https://github.com/jekebk2143/route31-games/releases/tag/last-orders-1.0.2">Last Orders 1.0.2<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></h3>
+              <p>Last Orders version 1.0.2 (installed through the Route 31 Interactive launcher).</p>
+            </div>
+          </li>
+          <li class="news-item">
+            <div class="news-meta"><span class="news-kind">Launcher</span><time datetime="2026-12-14">December 14, 2026</time></div>
+            <div>
+              <h3><a href="https://github.com/jekebk2143/route31-games/releases/tag/launcher-0.3.1">Route 31 Launcher 0.3.1<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></h3>
+              <p>Route 31 Interactive Launcher 0.3.1. Launchers update to it automatically.</p>
+            </div>
+          </li>
+          <li class="news-item">
+            <div class="news-meta"><span class="news-kind">Launcher</span><time datetime="2026-12-13">December 13, 2026</time></div>
+            <div>
+              <h3><a href="https://github.com/jekebk2143/route31-games/releases/tag/launcher-0.3.0">Route 31 Launcher 0.3.0<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></h3>
+              <p>Route 31 Interactive Launcher 0.3.0. Launchers update to it automatically.</p>
+            </div>
+          </li>
+    </ul>
+    <p class="news-all"><a href="https://github.com/jekebk2143/route31-games/releases">All releases on GitHub<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></p>
+  </div>
+</section>
+
 <section class="studio" id="studio" aria-labelledby="studio-title">
   <div class="wrap studio-grid" data-reveal>
     <div>
       <span class="eyebrow">The studio</span>
       <h2 class="section-title" id="studio-title">Made late at night, off the interstate.</h2>
       <p>Route 31 Interactive is a small independent game studio. We make our games in Unreal Engine and put them out through our own launcher, so everyone plays the same version and every update is one click away.</p>
-      <p>Last Orders is our first game. Last Orders: Vacancy is next, further up the same road.</p>
+      <p>Last Orders is our first game. Last Orders: Vacancy is next, further up the same road. The Discord is where crews find each other, bugs get reported, and news about Vacancy shows up first.</p>
       <div class="links">
+        <a class="btn btn-discord" href="https://discord.gg/ZaDgkc5cV" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-discord"/></svg>Discord</a>
         <a class="btn btn-ghost" href="https://jr6565.itch.io/route-31-interactive-launcher">Route 31 on itch.io<svg class="icon"><use href="#i-out"/></svg></a>
         <a class="btn btn-ghost" href="https://github.com/jekebk2143/route31-games/releases">Releases on GitHub<svg class="icon"><use href="#i-out"/></svg></a>
       </div>
@@ -407,7 +470,9 @@
   <div class="wrap">
     <a class="brand" href="#main"><img src="img/shield.png" alt="" width="30" height="30"><span>Route 31 Interactive</span></a>
     <nav aria-label="Footer">
+      <a href="#news">What's new</a>
       <a href="credits.html">Credits and licences</a>
+      <a href="https://discord.gg/ZaDgkc5cV" target="_blank" rel="noopener noreferrer">Discord</a>
       <a href="https://jr6565.itch.io/route-31-interactive-launcher">itch.io</a>
       <a href="https://github.com/jekebk2143/route31-games/releases">GitHub</a>
     </nav>
