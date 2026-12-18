@@ -88,7 +88,7 @@
 
   // ---------------------------------------------------------------- driving the hero
   // The pines and the sign lag behind the scroll. A hard scroll makes the lane markings rush,
-  // then they settle back to a cruise. The flashlight (--lx/--ly) only follows a fine pointer.
+  // then they settle back to a cruise. A fine pointer tilts the logo and speeds the road.
   const hero = $('.hero');
   if (hero) {
     const stars = $('.stars', hero), far = $('.pines-far', hero), near = $('.pines-near', hero);
@@ -102,7 +102,7 @@
         if (far) far.style.transform = '';
         if (near) near.style.transform = '';
         if (inner) { inner.style.transform = ''; inner.style.opacity = ''; }
-      } else if (y < limit + 48) {
+      } else if (limit > 0 && y < limit + 48) {
         if (stars) stars.style.transform = `translate3d(0,${(y * 0.16).toFixed(1)}px,0)`;
         if (far) far.style.transform = `translate3d(0,${(y * 0.07).toFixed(1)}px,0)`;
         if (near) near.style.transform = `translate3d(0,${(y * 0.025).toFixed(1)}px,0)`;
@@ -131,14 +131,12 @@
       hero.addEventListener('pointermove', e => {
         const b = hero.getBoundingClientRect();
         const px = (e.clientX - b.left) / b.width - 0.5, py = (e.clientY - b.top) / b.height - 0.5;
-        hero.style.setProperty('--lx', ((px + 0.5) * 100).toFixed(1) + '%');
-        hero.style.setProperty('--ly', ((py + 0.5) * 100).toFixed(1) + '%');
-        hero.classList.add('lit', 'tilting');
+        hero.classList.add('tilting');
         hero.classList.toggle('cruise', py > 0.08);
         if (mark) mark.style.transform = `perspective(900px) rotateY(${(px * 8).toFixed(2)}deg) rotateX(${(-py * 5).toFixed(2)}deg)`;
       });
       hero.addEventListener('pointerleave', () => {
-        hero.classList.remove('lit', 'tilting', 'cruise');
+        hero.classList.remove('tilting', 'cruise');
         if (mark) mark.style.transform = '';
       });
     }
@@ -175,7 +173,7 @@
 
   // ---------------------------------------------------------------- the launcher screenshot leans to the pointer
   const shot = $('.shot');
-  if (shot && fine) {
+  if (shot && fine && $('picture', shot)) {
     const pic = $('picture', shot);
     shot.addEventListener('pointermove', e => {
       const b = shot.getBoundingClientRect();

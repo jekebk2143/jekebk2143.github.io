@@ -284,15 +284,15 @@ details.check summary { cursor: pointer; color: var(--text-2); font-weight: 600;
 details.check summary:hover { color: var(--text); }
 details.check p { margin: 12px 0 8px; }
 .code {
-  display: flex; align-items: center; gap: 8px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px;
   margin: 0 0 6px; padding: 10px 10px 10px 14px; border-radius: 10px;
   background: #06080c; border: 1px solid var(--line);
-  font-size: 0.86rem; overflow-x: auto;
+  font-size: 0.86rem;
 }
-.code code { flex: 1; white-space: nowrap; color: var(--text); }
+.code code { min-width: 0; overflow-x: auto; white-space: nowrap; color: var(--text); }
 .hash { word-break: break-all; white-space: normal !important; letter-spacing: 0.02em; }
 .copy {
-  position: sticky; right: 0; flex: none; border: 1px solid var(--line-strong); background: #06080c; color: var(--text-2);
+  border: 1px solid var(--line-strong); background: transparent; color: var(--text-2);
   border-radius: 7px; padding: 5px 10px; font: 600 0.78rem/1 var(--sans); cursor: pointer;
 }
 .copy:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.3); }
@@ -867,19 +867,9 @@ td { color: var(--lo-text-2); }
   transform-origin: left center;
   pointer-events: none;
 }
-.hero { --lx: 50%; --ly: 36%; }
 .hero h1 { position: relative; }
 .lo-bg { overflow: hidden; }
 .vac-top { perspective: 1200px; }
-
-/* A flashlight follows the pointer through the pines. */
-.spot {
-  inset: 0;
-  background: radial-gradient(circle 340px at var(--lx) var(--ly), rgba(255, 214, 160, 0.16), transparent 68%);
-  opacity: 0;
-  transition: opacity 0.45s ease;
-}
-.hero.lit .spot { opacity: 1; }
 
 /* One red light above the tree line, the way a tower reads at night. */
 .beacon {
