@@ -856,17 +856,6 @@ td { color: var(--lo-text-2); }
    Headlights, a tower beacon, the motel switchboard, and scroll. All of it sits
    inside the no-preference query so a request for less motion leaves the page still. */
 
-.top { --read: 0; }
-.top::after {
-  content: "";
-  position: absolute;
-  left: 0; bottom: 0; width: 100%; height: 2px;
-  background: var(--amber);
-  box-shadow: 0 0 10px rgba(255, 176, 74, 0.55);
-  transform: scaleX(var(--read));
-  transform-origin: left center;
-  pointer-events: none;
-}
 .hero h1 { position: relative; }
 .lo-bg { overflow: hidden; }
 .vac-top { perspective: 1200px; }

@@ -22,11 +22,7 @@
   // ---------------------------------------------------------------- header, nav, copy buttons
   const top = $('.top');
   if (top) {
-    const set = () => {
-      top.classList.toggle('scrolled', window.scrollY > 24);
-      const max = document.documentElement.scrollHeight - innerHeight;
-      top.style.setProperty('--read', max > 0 ? (window.scrollY / max).toFixed(4) : '0');
-    };
+    const set = () => top.classList.toggle('scrolled', window.scrollY > 24);
     set();
     addEventListener('scroll', set, { passive: true });
   }
